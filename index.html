@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terminal Viscosity Games — Independent Tabletop RPG Studio</title>
+  <meta name="description" content="Terminal Viscosity Games is an independent tabletop RPG studio crafting grounded worlds, print zines, and zero-server digital table tools under The Invisible Rulebook philosophy." />
+
+  <!-- Editorial & Technical Typography (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS (Zero-Build CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0D11',
+            surface: '#14171F',
+            inset: '#0E1117',
+            hairline: '#252A36',
+            inklight: '#F3F0E8',
+            secondary: '#A2AAB8',
+            muted: '#6E7787',
+            amberpress: '#E69A3A',
+            'amberpress-hover': '#F0AC54',
+            steelcyan: '#4BB8D8',
+            'steelcyan-hover': '#6AC8E3',
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          boxShadow: {
+            card: '0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 32px -16px rgba(0, 0, 0, 0.75)',
+            glow: '0 0 80px -20px rgba(75, 184, 216, 0.18), 0 0 60px -24px rgba(230, 154, 58, 0.16)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Subtle Dark Drafting Dot-Grid & Hero Spotlight -->
+  <style>
+    .bg-drafting-grid {
+      background-color: #0B0D11;
+      background-image: radial-gradient(rgba(162, 170, 184, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .hero-spotlight {
+      background:
+        radial-gradient(ellipse 68% 58% at 50% 48%, rgba(75, 184, 216, 0.14) 0%, rgba(230, 154, 58, 0.08) 42%, rgba(11, 13, 17, 0) 76%);
+    }
+  </style>
+</head>
+<body class="bg-drafting-grid text-inklight font-sans antialiased selection:bg-amberpress/30 selection:text-inklight">
+
+  <!-- =================================================================== -->
+  <!-- 1. STICKY DARK TOP NAVIGATION BAR                                   -->
+  <!-- =================================================================== -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+
+      <!-- Studio Wordmark -->
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-amberpress rounded-lg px-1 py-0.5">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-surface border border-hairline text-amberpress font-mono text-xs font-bold tracking-tight group-hover:border-amberpress/60 transition-colors">
+          TVG
+        </span>
+        <div class="leading-tight">
+          <span class="block font-mono text-xs sm:text-sm font-semibold tracking-[0.12em] uppercase text-inklight group-hover:text-amberpress transition-colors">
+            Terminal Viscosity Games
+          </span>
+          <span class="hidden sm:block font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+            Indie Tabletop Studio
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Anchor Links -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-6 text-xs font-mono uppercase tracking-[0.08em] text-secondary">
+        <a href="#philosophy" class="hover:text-inklight transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amberpress rounded px-1 py-1">
+          Philosophy
+        </a>
+        <a href="#asterism" class="hover:text-steelcyan transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-steelcyan rounded px-1 py-1">
+          Asterism Rhapsody
+        </a>
+        <a href="#workbench" class="hover:text-inklight transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amberpress rounded px-1 py-1">
+          Workbench
+        </a>
+        <a href="#gamers-mind" class="hover:text-inklight transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amberpress rounded px-1 py-1">
+          The Gamer's Mind
+        </a>
+        <a href="#community" class="hover:text-inklight transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amberpress rounded px-1 py-1">
+          Community
+        </a>
+      </nav>
+
+      <!-- Right Actions: Compact Hub Button + Mobile Toggle -->
+      <div class="flex items-center gap-2.5">
+        <a
+          data-config-href="asterismHubUrl"
+          href="https://asterism.terminalviscosity.games"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amberpress hover:bg-amberpress-hover text-obsidian font-mono text-xs font-bold tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian focus-visible:ring-amberpress"
+        >
+          <span>Asterism Hub</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle navigation menu"
+          class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-lg border border-hairline bg-surface text-inklight hover:border-secondary/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-amberpress transition-colors"
+        >
+          <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-menu-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-hairline bg-surface">
+      <nav aria-label="Mobile Navigation" class="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-1 font-mono text-xs uppercase tracking-[0.08em]">
+        <a href="#philosophy" class="mobile-nav-link px-3 py-2.5 rounded-lg text-secondary hover:text-inklight hover:bg-inset transition-colors">Philosophy</a>
+        <a href="#asterism" class="mobile-nav-link px-3 py-2.5 rounded-lg text-secondary hover:text-steelcyan hover:bg-inset transition-colors">Asterism Rhapsody</a>
+        <a href="#workbench" class="mobile-nav-link px-3 py-2.5 rounded-lg text-secondary hover:text-inklight hover:bg-inset transition-colors">Workbench</a>
+        <a href="#gamers-mind" class="mobile-nav-link px-3 py-2.5 rounded-lg text-secondary hover:text-inklight hover:bg-inset transition-colors">The Gamer's Mind</a>
+        <a href="#community" class="mobile-nav-link px-3 py-2.5 rounded-lg text-secondary hover:text-inklight hover:bg-inset transition-colors">Community</a>
+        <a
+          data-config-href="asterismHubUrl"
+          href="https://asterism.terminalviscosity.games"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-2 px-3 py-2.5 rounded-lg bg-amberpress text-obsidian font-bold text-center"
+        >
+          Asterism Hub &rarr;
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- =================================================================== -->
+    <!-- 2. HERO SECTION (1200x528 ALPHA HEADER + SPOTLIGHT)                 -->
+    <!-- =================================================================== -->
+    <section class="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-24">
+      <!-- Ambient Radial Spotlight Behind Logo -->
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-[520px] hero-spotlight" aria-hidden="true"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Centered 1200x528 Alpha Header Banner -->
+        <div class="max-w-4xl mx-auto rounded-2xl border border-hairline bg-inset/85 p-3 sm:p-5 shadow-glow backdrop-blur-xs">
+          <div class="relative w-full aspect-[1200/528] rounded-xl overflow-hidden flex items-center justify-center bg-obsidian/70">
+            <img
+              id="studio-header-img"
+              src="./TVg-Header1200x528.png"
+              alt="Terminal Viscosity Games — Studio Header"
+              width="1200"
+              height="528"
+              class="w-full h-full object-contain"
+              onerror="handleHeaderFallback(this)"
+            />
+
+            <!-- Clean Dark Fallback Frame (Auto-hidden when PNG loads) -->
+            <div
+              id="studio-header-fallback"
+              class="hidden absolute inset-0 flex-col items-center justify-center text-center p-6 sm:p-10 border border-dashed border-hairline rounded-xl bg-inset/90"
+            >
+              <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-amberpress mb-2">
+                STUDIO MASTHEAD // 1200 &times; 528 ALPHA PNG
+              </span>
+              <p class="font-serif text-2xl sm:text-4xl font-bold text-inklight tracking-tight">
+                Terminal Viscosity Games
+              </p>
+              <p class="mt-2 font-mono text-xs text-muted">
+                Place <code class="px-1.5 py-0.5 rounded bg-surface border border-hairline text-steelcyan">TVg-Header1200x528.png</code> in your repository root next to <code class="px-1.5 py-0.5 rounded bg-surface border border-hairline text-inklight">index.html</code>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Studio Eyebrow, Editorial Intro & Primary CTAs -->
+        <div class="max-w-3xl mx-auto text-center mt-10 sm:mt-12">
+          <p class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.18em] text-amberpress font-semibold mb-4">
+            INDEPENDENT TABLETOP STUDIO // FREE BROWSER TOOLS &amp; PRINT ZINES
+          </p>
+
+          <h1 class="font-serif text-3xl sm:text-5xl font-semibold text-inklight tracking-tight leading-[1.15]">
+            Grounded Worlds. Zero-Friction Table Tools.
+          </h1>
+
+          <p class="mt-5 text-base sm:text-lg text-secondary leading-relaxed">
+            <strong class="text-inklight font-semibold">Terminal Viscosity Games</strong> builds tactile, hard-edged tabletop RPG settings and free, browser-native companions designed to keep the spotlight on your players&mdash;not buried in page-flipping or subscription paywalls.
+          </p>
+
+          <!-- Primary CTA Pair -->
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+            <a
+              data-config-href="asterismHubUrl"
+              href="https://asterism.terminalviscosity.games"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-amberpress hover:bg-amberpress-hover text-obsidian font-mono text-xs sm:text-sm font-bold tracking-wide shadow-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian focus-visible:ring-amberpress"
+            >
+              <span>Launch Asterism Rhapsody Hub</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+
+            <a
+              href="#philosophy"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-hairline bg-surface hover:border-secondary/60 text-inklight font-mono text-xs sm:text-sm font-medium tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-steelcyan"
+            >
+              <span>Read The Philosophy</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <hr class="border-hairline" />
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 3. PHILOSOPHY SECTION ("THE INVISIBLE RULEBOOK")                    -->
+    <!-- =================================================================== -->
+    <section id="philosophy" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.16em] text-amberpress font-semibold mb-2">
+              01 // Studio Manifesto
+            </p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-inklight tracking-tight">
+              The Invisible Rulebook
+            </h2>
+          </div>
+          <span class="font-mono text-xs uppercase tracking-[0.12em] text-muted">
+            DESIGN ETHOS // TVG-CORE
+          </span>
+        </div>
+
+        <!-- High-Contrast Dark Pull-Quote Callout -->
+        <div class="rounded-2xl border border-amberpress/35 bg-surface p-7 sm:p-10 lg:p-12 shadow-card relative overflow-hidden">
+          <div class="absolute inset-y-0 left-0 w-1.5 bg-amberpress" aria-hidden="true"></div>
+          <blockquote class="font-serif italic text-2xl sm:text-4xl leading-[1.25] text-inklight font-normal max-w-4xl">
+            &ldquo;If you have to stop the game to look up a rule, we haven&rsquo;t done our job yet.&rdquo;
+          </blockquote>
+          <p class="mt-5 font-mono text-xs uppercase tracking-[0.14em] text-amberpress">
+            &mdash; Terminal Viscosity Games // Core Design Principle
+          </p>
+        </div>
+
+        <!-- 3 Sleek Dark Philosophy Cards -->
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <!-- Pillar 01 -->
+          <article class="rounded-xl border border-hairline bg-surface p-6 sm:p-7 shadow-card hover:border-amberpress/40 transition-colors flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs font-bold text-amberpress tracking-wider">01 // FLOW</span>
+              <span class="w-2 h-2 rounded-full bg-amberpress" aria-hidden="true"></span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-inklight mb-2.5">
+              Table-First Frictionless Play
+            </h3>
+            <p class="text-sm sm:text-[15px] text-secondary leading-relaxed">
+              Mechanics should stay quiet until a decision demands real tension. When the dice hit the table, resolution is fast, legible, and drives the fiction forward instead of stalling the room.
+            </p>
+          </article>
+
+          <!-- Pillar 02 -->
+          <article class="rounded-xl border border-hairline bg-surface p-6 sm:p-7 shadow-card hover:border-steelcyan/40 transition-colors flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs font-bold text-steelcyan tracking-wider">02 // CHASSIS</span>
+              <span class="w-2 h-2 rounded-full bg-steelcyan" aria-hidden="true"></span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-inklight mb-2.5">
+              Built on Proven Open Chassis
+            </h3>
+            <p class="text-sm sm:text-[15px] text-secondary leading-relaxed">
+              We build on the open <strong class="text-inklight font-medium">Cepheus Engine 2d6</strong> foundation rather than reinventing the wheel&mdash;giving tables a battle-tested bell curve so energy goes into setting and crew drama.
+            </p>
+          </article>
+
+          <!-- Pillar 03 -->
+          <article class="rounded-xl border border-hairline bg-surface p-6 sm:p-7 shadow-card hover:border-amberpress/40 transition-colors flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs font-bold text-amberpress tracking-wider">03 // PORTABLE</span>
+              <span class="w-2 h-2 rounded-full bg-amberpress" aria-hidden="true"></span>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-inklight mb-2.5">
+              Zero-Server &amp; Portable
+            </h3>
+            <p class="text-sm sm:text-[15px] text-secondary leading-relaxed">
+              Every digital companion runs straight in your browser with local auto-save and portable <code class="font-mono text-xs text-steelcyan">.tvg</code> / <code class="font-mono text-xs text-steelcyan">.json</code> files. No accounts, no cloud lock-in, and no subscription paywalls.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <hr class="border-hairline" />
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 4. FLAGSHIP SHOWCASE ("ASTERISM RHAPSODY")                          -->
+    <!-- =================================================================== -->
+    <section id="asterism" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.16em] text-steelcyan font-semibold mb-2">
+              02 // Flagship Sandbox
+            </p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-inklight tracking-tight">
+              Asterism Rhapsody
+            </h2>
+          </div>
+          <span class="font-mono text-xs uppercase tracking-[0.12em] text-muted">
+            POWERED BY CEPHEUS ENGINE 2D6
+          </span>
+        </div>
+
+        <!-- Featured Dark Split Card -->
+        <div class="rounded-2xl border border-hairline bg-surface shadow-card overflow-hidden">
+          <!-- Top Accent Hairline -->
+          <div class="h-1 w-full bg-gradient-to-r from-steelcyan via-amberpress to-steelcyan/40" aria-hidden="true"></div>
+
+          <div class="p-6 sm:p-10 lg:p-12">
+            <!-- Metadata Strip -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-8 border-b border-hairline">
+              <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-steelcyan">
+                <span class="w-2 h-2 rounded-full bg-steelcyan animate-pulse" aria-hidden="true"></span>
+                <span>FLAGSHIP LINE // HARD SCI-FI NASA-PUNK</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                <span class="px-2.5 py-1 rounded-md bg-inset border border-hairline text-secondary">100-System Djinn Cluster</span>
+                <span class="px-2.5 py-1 rounded-md bg-inset border border-hairline text-amberpress">0.5c Sub-Light</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+              <!-- Left Pitch Column -->
+              <div class="lg:col-span-6 space-y-5">
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-inklight tracking-tight">
+                  No FTL. No Artificial Gravity. Just Relativistic Steel &amp; Human Hands.
+                </h3>
+
+                <p class="text-sm sm:text-base text-secondary leading-relaxed">
+                  Set across the 100-system <strong class="text-inklight font-medium">Djinn Cluster</strong> on the open <strong class="text-inklight font-medium">Cepheus Engine 2d6</strong> chassis, <em>Asterism Rhapsody</em> is a blue-collar hard sci-fi sandbox of relativistic <strong class="text-inklight font-medium">0.5c sub-light crossings</strong>, fragile closed-loop life support, and frontier colony charters.
+                </p>
+
+                <p class="text-sm sm:text-[15px] text-inklight/90 leading-relaxed border-l-2 border-steelcyan pl-4 italic font-serif">
+                  Governed by Rule One: &ldquo;Machines can think, but they cannot act.&rdquo; Simulated Sentience can diagnose the breach, but a human crewman still has to seal the bulkhead.
+                </p>
+
+                <!-- Prominent Launch CTA -->
+                <div class="pt-3 flex flex-wrap items-center gap-3">
+                  <a
+                    data-config-href="asterismHubUrl"
+                    href="https://asterism.terminalviscosity.games"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-steelcyan hover:bg-steelcyan-hover text-obsidian font-mono text-xs sm:text-sm font-bold tracking-wide shadow-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:ring-steelcyan"
+                  >
+                    <span>Open Command Hub</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                    </svg>
+                  </a>
+
+                  <button
+                    type="button"
+                    data-open-dispatch="cepheus-engine"
+                    class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl border border-hairline bg-inset hover:border-amberpress/60 text-inklight font-mono text-xs sm:text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amberpress"
+                  >
+                    <span>Why Cepheus 2d6?</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Right 9-Module Interactive Badge Grid -->
+              <div class="lg:col-span-6 rounded-xl border border-hairline bg-inset p-5 sm:p-6">
+                <div class="flex items-center justify-between mb-4 pb-3 border-b border-hairline">
+                  <span class="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-inklight">
+                    9 Live Command Hub Modules
+                  </span>
+                  <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-steelcyan/15 text-steelcyan border border-steelcyan/30 font-semibold">
+                    Free Web Suite
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <a data-config-href="asterismHubUrl" href="https://asterism.terminalviscosity.games" target="_blank" rel="noopener noreferrer" class="group rounded-lg border border-hairline bg-surface px-3 py-2.5 hover:border-steelcyan/60 transition-colors">
+                    <span class="block font-mono text-[10px] text-muted">01</span>
+                    <span class="block font-mono text-xs font-medium text-inklight group-hover:text-steelcyan transition-colors">3D Star Map</span>
+                  </a>
+                  <a data-config-href="asterismHubUrl" href="https://asterism.terminalviscosity.games" target="_blank" rel="noopener noreferrer" class="group rounded-lg border border-hairline bg-surface px-3 py-2.5 hover:border-steelcyan/60 transition-colors">
+                    <span class="block font-mono text-[10px] text-muted">02</span>
+                    <span class="block font-mono text-xs font-medium text-inklight group-hover:text-steelcyan transition-colors">Character Creator</span>
+                  </a>
+                  <a data-config-href="asterismHubUrl" href="https://asterism.terminalviscosity.games" target="_blank" rel="noopener noreferrer" class="group rounded-lg border border-hairline bg-surface px-3 py-2.5 hover:border-steelcyan/60 transition-colors">
+                    <span class="block font-mono text-[10px] text-muted">03</span>
+                    <span class="block font-mono text-xs font-medium text-inklight group-hover:text-steelcyan transition-colors">Field Manual</span>
+                  </a>
+                  <a data-config-href="asterismHubUrl" href="https://asterism.terminalviscosity.games" target="_blank" rel="noopener noreferrer" class="group rounded-lg border border-hairline bg-surface px-3 py-2.5 hover:border-steelcyan/60 transition-colors">
+                    <span class="block font-mono text-[10px] text-muted">04</span>
+                    <span class="block font-mono text-xs font-medium text-inklight group-hover:text-steelcyan transition-colors">Ships &amp; Transit</span>
+                  </a>
+                  <a data-config-href="asterismHubUrl" href="https://asterism.terminalviscosity.games" target="_blank" rel="noopener noreferrer" class="group rounded-lg border border-hairline bg-surface px-3 py-2.5 hover:border-steelcyan/60 transition-colors">
+                    <span class="block font-mono text-[10px] text-muted">05</span>
+                    <span class="block font-mono text-xs font-medium text-inklight group-hover:text-steelcyan transition-colors">Lore Archive</span>
+                  </a>
+                  <a data-config-href="asterismHubUrl" href="https://asterism.terminalviscosity.games" target="_blank" rel="noopener noreferrer" class="group rounded-lg border border-hairline bg-surface px-3 py-2.5 hover:border-steelcyan/60 transition-colors">
+                    <span class="block font-mono text-[10px] text-muted">06</span>
+                    <span class="block font-mono text-xs font-medium text-inklight group-hover:text-steelcyan transition-colors">Session Tracker</span>
+                  </a>
+                  <a data-config-href="asterismHubUrl" href="https://asterism.terminalviscosity.games" target="_blank" rel="noopener noreferrer" class="group rounded-lg border border-hairline bg-surface px-3 py-2.5 hover:border-steelcyan/60 transition-colors">
+                    <span class="block font-mono text-[10px] text-muted">07</span>
+                    <span class="block font-mono text-xs font-medium text-inklight group-hover:text-steelcyan transition-colors">Colony Builder</span>
+                  </a>
+                  <a data-config-href="asterismHubUrl" href="https://asterism.terminalviscosity.games" target="_blank" rel="noopener noreferrer" class="group rounded-lg border border-hairline bg-surface px-3 py-2.5 hover:border-steelcyan/60 transition-colors">
+                    <span class="block font-mono text-[10px] text-muted">08</span>
+                    <span class="block font-mono text-xs font-medium text-inklight group-hover:text-steelcyan transition-colors">Cluster Timeline</span>
+                  </a>
+                  <a data-config-href="asterismHubUrl" href="https://asterism.terminalviscosity.games" target="_blank" rel="noopener noreferrer" class="group rounded-lg border border-hairline bg-surface px-3 py-2.5 hover:border-steelcyan/60 transition-colors">
+                    <span class="block font-mono text-[10px] text-muted">09</span>
+                    <span class="block font-mono text-xs font-medium text-inklight group-hover:text-steelcyan transition-colors">Phenotypes</span>
+                  </a>
+                </div>
+
+                <p class="mt-4 pt-3.5 border-t border-hairline text-xs text-muted leading-relaxed">
+                  All 9 modules run client-side with localStorage persistence, foldable 5.5&Prime; &times; 8.5&Prime; digest PDFs, and portable <code class="font-mono text-steelcyan">.tvg</code> campaign backups.
+                </p>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <hr class="border-hairline" />
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 5. THE WORKBENCH (SUPPLEMENTS & COMPANION TOOLS)                    -->
+    <!-- =================================================================== -->
+    <section id="workbench" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.16em] text-amberpress font-semibold mb-2">
+              03 // Supplements &amp; Utilities
+            </p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-inklight tracking-tight">
+              The Workbench
+            </h2>
+          </div>
+          <span class="font-mono text-xs uppercase tracking-[0.12em] text-muted">
+            ACTIVE INDIE RELEASES
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <!-- Workbench Card 1 -->
+          <article class="rounded-xl border border-hairline bg-surface p-6 sm:p-7 shadow-card flex flex-col justify-between hover:border-amberpress/40 transition-colors">
+            <div>
+              <div class="flex items-center justify-between font-mono text-[11px] mb-4">
+                <span class="text-amberpress font-semibold uppercase tracking-wider">Print &amp; PDF</span>
+                <span class="text-muted">5.5&Prime; &times; 8.5&Prime;</span>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-inklight mb-2.5">
+                Digest Zines &amp; Print Editions
+              </h3>
+              <p class="text-sm text-secondary leading-relaxed mb-6">
+                Table-sized hardcover books and saddle-stitched digest zines built for real physical play&mdash;packed with scenario hooks, deckplans, and GM secrets reserved for print.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-hairline flex items-center justify-between font-mono text-xs">
+              <span class="text-muted">Lulu &amp; DriveThruRPG</span>
+              <a href="#community" class="text-amberpress hover:text-amberpress-hover font-semibold transition-colors">
+                Editions &rarr;
+              </a>
+            </div>
+          </article>
+
+          <!-- Workbench Card 2 -->
+          <article class="rounded-xl border border-hairline bg-surface p-6 sm:p-7 shadow-card flex flex-col justify-between hover:border-steelcyan/40 transition-colors">
+            <div>
+              <div class="flex items-center justify-between font-mono text-[11px] mb-4">
+                <span class="text-steelcyan font-semibold uppercase tracking-wider">Data Modules</span>
+                <span class="text-muted">.TVG / .JSON</span>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-inklight mb-2.5">
+                Modular .TVG Expansion Packs
+              </h3>
+              <p class="text-sm text-secondary leading-relaxed mb-6">
+                Drop-in sector files, custom hull manifests, and lore codex bundles formatted in clean <code class="font-mono text-xs text-steelcyan">.tvg</code> and Markdown packages that snap straight into your local campaign.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-hairline flex items-center justify-between font-mono text-xs">
+              <span class="text-muted">Open Format</span>
+              <a
+                data-config-href="asterismHubUrl"
+                href="https://asterism.terminalviscosity.games"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-steelcyan hover:text-steelcyan-hover font-semibold transition-colors"
+              >
+                Explore Hub &rarr;
+              </a>
+            </div>
+          </article>
+
+          <!-- Workbench Card 3 -->
+          <article class="rounded-xl border border-hairline bg-surface p-6 sm:p-7 shadow-card flex flex-col justify-between hover:border-amberpress/40 transition-colors">
+            <div>
+              <div class="flex items-center justify-between font-mono text-[11px] mb-4">
+                <span class="text-amberpress font-semibold uppercase tracking-wider">Web Lab</span>
+                <span class="text-muted">SYSTEM-AGNOSTIC</span>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-inklight mb-2.5">
+                Open-Table Companion Utilities
+              </h3>
+              <p class="text-sm text-secondary leading-relaxed mb-6">
+                Lightweight browser-based GM screens, Zoom/Meet broadcast trackers, and quick-reference rollers built on the Invisible Rulebook ethos for any tabletop group.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-hairline flex items-center justify-between font-mono text-xs">
+              <span class="text-muted">Zero-Backend</span>
+              <button
+                type="button"
+                data-open-dispatch="zero-server-tools"
+                class="text-amberpress hover:text-amberpress-hover font-semibold transition-colors"
+              >
+                How We Build &rarr;
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <hr class="border-hairline" />
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 6. "THE GAMER'S MIND" (STUDIO DISPATCHES / BLOG)                    -->
+    <!-- =================================================================== -->
+    <section id="gamers-mind" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.16em] text-steelcyan font-semibold mb-2">
+              04 // Studio Dispatches
+            </p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-inklight tracking-tight">
+              The Gamer&rsquo;s Mind
+            </h2>
+          </div>
+          <p class="text-sm text-secondary max-w-md">
+            Essays on tabletop design, keeping rules out of the way, and building durable web tools for game masters.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <!-- Dispatch 01 -->
+          <article class="rounded-xl border border-hairline bg-surface p-6 shadow-card flex flex-col justify-between hover:border-amberpress/40 transition-colors">
+            <div>
+              <div class="flex items-center justify-between font-mono text-[11px] text-muted mb-3">
+                <span class="text-amberpress">DISPATCH 01</span>
+                <span>3 MIN READ</span>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-inklight leading-snug mb-3">
+                The Invisible Rulebook: Designing for Flow at the Table
+              </h3>
+              <p class="text-sm text-secondary leading-relaxed mb-6">
+                Why the best moment in any tabletop session happens when nobody notices the system running underneath it&mdash;and how we design for momentum.
+              </p>
+            </div>
+            <button
+              type="button"
+              data-open-dispatch="invisible-rulebook"
+              class="self-start inline-flex items-center gap-1.5 font-mono text-xs font-bold text-amberpress hover:text-amberpress-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amberpress rounded px-1 py-0.5"
+            >
+              Read Essay &rarr;
+            </button>
+          </article>
+
+          <!-- Dispatch 02 -->
+          <article class="rounded-xl border border-hairline bg-surface p-6 shadow-card flex flex-col justify-between hover:border-steelcyan/40 transition-colors">
+            <div>
+              <div class="flex items-center justify-between font-mono text-[11px] text-muted mb-3">
+                <span class="text-steelcyan">DISPATCH 02</span>
+                <span>4 MIN READ</span>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-inklight leading-snug mb-3">
+                Why We Chose the Cepheus Engine Over Reinventing the Wheel
+              </h3>
+              <p class="text-sm text-secondary leading-relaxed mb-6">
+                Building a custom dice engine from scratch is a tempting trap. Here is why anchoring Asterism Rhapsody on open 2d6 rules unlocked everything.
+              </p>
+            </div>
+            <button
+              type="button"
+              data-open-dispatch="cepheus-engine"
+              class="self-start inline-flex items-center gap-1.5 font-mono text-xs font-bold text-steelcyan hover:text-steelcyan-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-steelcyan rounded px-1 py-0.5"
+            >
+              Read Essay &rarr;
+            </button>
+          </article>
+
+          <!-- Dispatch 03 -->
+          <article class="rounded-xl border border-hairline bg-surface p-6 shadow-card flex flex-col justify-between hover:border-amberpress/40 transition-colors">
+            <div>
+              <div class="flex items-center justify-between font-mono text-[11px] text-muted mb-3">
+                <span class="text-amberpress">DISPATCH 03</span>
+                <span>3 MIN READ</span>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-inklight leading-snug mb-3">
+                Zero-Server Tabletop Tools: Why Your Campaign Belongs on Your Hard Drive
+              </h3>
+              <p class="text-sm text-secondary leading-relaxed mb-6">
+                No logins, no cloud lock-in, and no subscription paywalls. How plain HTML, localStorage, and portable save files keep your campaign yours forever.
+              </p>
+            </div>
+            <button
+              type="button"
+              data-open-dispatch="zero-server-tools"
+              class="self-start inline-flex items-center gap-1.5 font-mono text-xs font-bold text-amberpress hover:text-amberpress-hover transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amberpress rounded px-1 py-0.5"
+            >
+              Read Essay &rarr;
+            </button>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <hr class="border-hairline" />
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 7. PRINT, MERCH & COMMUNITY FOOTER STRIP                            -->
+    <!-- =================================================================== -->
+    <section id="community" class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-2xl border border-hairline bg-surface p-6 sm:p-10 shadow-card">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+            <div class="lg:col-span-5">
+              <p class="font-mono text-xs uppercase tracking-[0.16em] text-amberpress font-semibold mb-2">
+                05 // Print &amp; Community
+              </p>
+              <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-inklight mb-3">
+                Books for the Shelf. Tools for the Table.
+              </h2>
+              <p class="text-sm sm:text-[15px] text-secondary leading-relaxed">
+                Our browser tools stay free. Support independent tabletop publishing by picking up physical print editions, digital PDFs, or joining our community directly.
+              </p>
+            </div>
+
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- Print Books (Lulu.com) -->
+              <a
+                data-config-href="luluUrl"
+                href="https://www.lulu.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group rounded-xl border border-hairline bg-inset p-4 hover:border-amberpress/60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amberpress"
+              >
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-serif font-semibold text-inklight group-hover:text-amberpress transition-colors">Print Books (Lulu.com)</span>
+                  <span class="font-mono text-xs text-muted">&nearr;</span>
+                </div>
+                <p class="text-xs text-secondary">Hardcovers &amp; 5.5&Prime; &times; 8.5&Prime; digest zines.</p>
+              </a>
+
+              <!-- Digital PDFs (DriveThruRPG) -->
+              <a
+                data-config-href="drivethruUrl"
+                href="https://www.drivethrurpg.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group rounded-xl border border-hairline bg-inset p-4 hover:border-steelcyan/60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-steelcyan"
+              >
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-serif font-semibold text-inklight group-hover:text-steelcyan transition-colors">Digital PDFs (DriveThruRPG)</span>
+                  <span class="font-mono text-xs text-muted">&nearr;</span>
+                </div>
+                <p class="text-xs text-secondary">Deluxe rulebooks, supplements &amp; digital catalogs.</p>
+              </a>
+
+              <!-- Community (Discord) -->
+              <a
+                data-config-href="discordUrl"
+                href="https://discord.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group rounded-xl border border-hairline bg-inset p-4 hover:border-steelcyan/60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-steelcyan"
+              >
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-serif font-semibold text-inklight group-hover:text-steelcyan transition-colors">Community (Discord)</span>
+                  <span class="font-mono text-xs text-muted">&nearr;</span>
+                </div>
+                <p class="text-xs text-secondary">Playtests, table reports &amp; GM workshops.</p>
+              </a>
+
+              <!-- Studio Contact (Email) -->
+              <a
+                data-config-mailto="contactEmail"
+                href="mailto:hello@terminalviscosity.games"
+                class="group rounded-xl border border-hairline bg-inset p-4 hover:border-amberpress/60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amberpress"
+              >
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-serif font-semibold text-inklight group-hover:text-amberpress transition-colors">Studio Contact</span>
+                  <span class="font-mono text-xs text-muted">@</span>
+                </div>
+                <p id="contact-email-display" class="text-xs text-secondary font-mono truncate">hello@terminalviscosity.games</p>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =================================================================== -->
+  <!-- DARK STUDIO COLOPHON FOOTER                                         -->
+  <!-- =================================================================== -->
+  <footer class="border-t border-hairline bg-inset">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-xs text-muted">
+      <div class="space-y-1.5">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-inklight">
+          Terminal Viscosity Games
+        </p>
+        <p class="text-secondary/90 leading-relaxed">
+          <em>Asterism Rhapsody</em> is compatible with the <strong class="text-inklight font-medium">Cepheus Engine 2d6</strong> system (OGL 1.0a). Original setting, worlds, and tools &copy; <span id="copyright-year">2026</span> Terminal Viscosity Games.
+        </p>
+      </div>
+      <div class="font-mono text-[11px] uppercase tracking-[0.12em] text-muted shrink-0 px-3 py-1.5 rounded-lg border border-hairline bg-surface">
+        STATIC HTML // ZERO TRACKERS
+      </div>
+    </div>
+  </footer>
+
+  <!-- =================================================================== -->
+  <!-- ACCESSIBLE DARK-MODE DISPATCH READER MODAL                          -->
+  <!-- =================================================================== -->
+  <div
+    id="dispatch-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="hidden fixed inset-0 z-50 overflow-y-auto"
+  >
+    <!-- Backdrop -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-xs transition-opacity"></div>
+
+    <!-- Modal Panel -->
+    <div class="relative min-h-screen flex items-center justify-center p-4 sm:p-6">
+      <div class="relative w-full max-w-2xl rounded-2xl border border-hairline bg-surface shadow-2xl overflow-hidden">
+        <div class="h-1 w-full bg-gradient-to-r from-amberpress via-steelcyan to-amberpress/40" aria-hidden="true"></div>
+
+        <div class="p-6 sm:p-8">
+          <div class="flex items-start justify-between gap-4 pb-4 mb-6 border-b border-hairline">
+            <div>
+              <p id="modal-meta" class="font-mono text-[11px] uppercase tracking-[0.14em] text-amberpress font-semibold mb-1.5">
+                THE GAMER'S MIND // DISPATCH
+              </p>
+              <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-semibold text-inklight leading-tight">
+                Dispatch Title
+              </h3>
+            </div>
+
+            <button
+              id="modal-close-btn"
+              type="button"
+              aria-label="Close dispatch reader"
+              class="p-2 rounded-lg border border-hairline bg-inset text-secondary hover:text-inklight hover:border-secondary/60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amberpress shrink-0"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <div id="modal-body" class="space-y-4 text-sm sm:text-base text-secondary leading-relaxed"></div>
+
+          <div class="mt-8 pt-4 border-t border-hairline flex items-center justify-between">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-muted">TERMINAL VISCOSITY GAMES</span>
+            <button
+              id="modal-done-btn"
+              type="button"
+              class="px-4 py-2 rounded-lg bg-amberpress hover:bg-amberpress-hover text-obsidian font-mono text-xs font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amberpress"
+            >
+              Close Essay
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- SITE CONFIGURATION & INTERACTIVITY                                  -->
+  <!-- =================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =================================================================
+      // SINGLE-PLACE SITE CONFIGURATION
+      // Update these URLs and email once; all matching links update live.
+      // =================================================================
+      const SITE_CONFIG = {
+        asterismHubUrl: 'https://asterism.terminalviscosity.games',
+        luluUrl: 'https://www.lulu.com',
+        drivethruUrl: 'https://www.drivethrurpg.com',
+        discordUrl: 'https://discord.com',
+        contactEmail: 'hello@terminalviscosity.games',
+      };
+
+      // =================================================================
+      // FULL STUDIO ESSAYS ("THE GAMER'S MIND")
+      // =================================================================
+      const DISPATCHES = {
+        'invisible-rulebook': {
+          meta: 'DISPATCH 01 // PHILOSOPHY // 3 MIN READ',
+          title: 'The Invisible Rulebook: Designing for Flow at the Table',
+          paragraphs: [
+            'Every tabletop group knows the exact sound of momentum dying: the sudden hush while four people flip through an index looking for a modifier that only applies in zero-G fog.',
+            'Our guiding principle—The Invisible Rulebook—starts from a simple promise: if you have to stop the game to look up a rule, we haven\'t done our job yet. Rules exist to frame meaningful risk and protect player agency, never to interrupt a scene at its peak.',
+            'In practice, that means keeping core resolution consistent (roll 2d6, add your skill and stat, aim for 8+), pushing edge-case math into clear visual reference cards, and building digital companions that quietly track the fiddly numbers while the table stays locked on the story.'
+          ]
+        },
+        'cepheus-engine': {
+          meta: 'DISPATCH 02 // DESIGN NOTES // 4 MIN READ',
+          title: 'Why We Chose the Cepheus Engine Over Reinventing the Wheel',
+          paragraphs: [
+            'Independent game designers love building new dice mechanics from scratch—and we spent plenty of time down that road ourselves. Eventually, we asked an honest question: did our players want to learn a brand-new probability curve, or did they want to explore the Djinn Cluster?',
+            'Moving Asterism Rhapsody onto the open Cepheus Engine (2d6) chassis solved the problem overnight. Cepheus already excels at grounded, blue-collar sci-fi: lifepath character creation, tangible equipment, physical stat wound pools, and a clean 2d6 bell curve anyone can grasp in two minutes.',
+            'By standing on a proven open foundation, we can pour 100% of our creative energy into what makes Asterism Rhapsody distinct—relativistic 0.5c transits, Rule One telemetry, and the 5-\'Sphere planetary cascade—without asking your table to beta-test a new math engine.'
+          ]
+        },
+        'zero-server-tools': {
+          meta: 'DISPATCH 03 // WEB CRAFT // 3 MIN READ',
+          title: 'Zero-Server Tabletop Tools: Why Your Campaign Belongs on Your Hard Drive',
+          paragraphs: [
+            'Too many great RPG web apps vanish the moment a server bill lapses or a startup pivots. If you spend six months charting a campaign sector, your prep shouldn\'t be held hostage behind a login wall or a monthly subscription.',
+            'Every digital companion we build at Terminal Viscosity Games is static, browser-native, and local-first. Your star map, crew roster, and session notes save automatically in your browser and export to clean, human-readable .tvg and .json files you can back up anywhere.',
+            'Zero accounts, zero paywalls, and zero trackers—just fast, durable tools that open in a second on a laptop or tablet and stay out of your way.'
+          ]
+        }
+      };
+
+      // Global fallback handler for the 1200x528 PNG header
+      window.handleHeaderFallback = function (imgEl) {
+        if (!imgEl) return;
+        imgEl.classList.add('hidden');
+        const fallback = document.getElementById('studio-header-fallback');
+        if (fallback) {
+          fallback.classList.remove('hidden');
+          fallback.classList.add('flex');
+        }
+      };
+
+      // Wire SITE_CONFIG to all tagged links
+      function applySiteConfig() {
+        document.querySelectorAll('[data-config-href]').forEach((el) => {
+          const key = el.getAttribute('data-config-href');
+          if (key && SITE_CONFIG[key]) {
+            el.setAttribute('href', SITE_CONFIG[key]);
+          }
+        });
+
+        document.querySelectorAll('[data-config-mailto]').forEach((el) => {
+          const key = el.getAttribute('data-config-mailto');
+          if (key && SITE_CONFIG[key]) {
+            el.setAttribute('href', 'mailto:' + SITE_CONFIG[key]);
+          }
+        });
+
+        const emailDisplay = document.getElementById('contact-email-display');
+        if (emailDisplay && SITE_CONFIG.contactEmail) {
+          emailDisplay.textContent = SITE_CONFIG.contactEmail;
+        }
+
+        const yearEl = document.getElementById('copyright-year');
+        if (yearEl) {
+          yearEl.textContent = String(new Date().getFullYear());
+        }
+      }
+
+      // Mobile Navigation Toggle
+      function initMobileMenu() {
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('icon-menu-open');
+        const iconClose = document.getElementById('icon-menu-close');
+
+        if (!btn || !menu) return;
+
+        function setOpen(isOpen) {
+          btn.setAttribute('aria-expanded', String(isOpen));
+          menu.classList.toggle('hidden', !isOpen);
+          if (iconOpen) iconOpen.classList.toggle('hidden', isOpen);
+          if (iconClose) iconClose.classList.toggle('hidden', !isOpen);
+        }
+
+        btn.addEventListener('click', () => {
+          const currentlyOpen = btn.getAttribute('aria-expanded') === 'true';
+          setOpen(!currentlyOpen);
+        });
+
+        menu.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => setOpen(false));
+        });
+      }
+
+      // Accessible Dark-Mode Dispatch Modal Reader
+      function initDispatchModal() {
+        const modal = document.getElementById('dispatch-modal');
+        const backdrop = document.getElementById('modal-backdrop');
+        const closeBtn = document.getElementById('modal-close-btn');
+        const doneBtn = document.getElementById('modal-done-btn');
+        const titleEl = document.getElementById('modal-title');
+        const metaEl = document.getElementById('modal-meta');
+        const bodyEl = document.getElementById('modal-body');
+
+        if (!modal || !titleEl || !metaEl || !bodyEl) return;
+
+        let lastFocusedEl = null;
+
+        function openDispatch(id) {
+          const item = DISPATCHES[id];
+          if (!item) return;
+
+          lastFocusedEl = document.activeElement;
+          metaEl.textContent = item.meta;
+          titleEl.textContent = item.title;
+          bodyEl.innerHTML = '';
+
+          item.paragraphs.forEach((text) => {
+            const p = document.createElement('p');
+            p.textContent = text;
+            bodyEl.appendChild(p);
+          });
+
+          modal.classList.remove('hidden');
+          document.body.classList.add('overflow-hidden');
+          if (closeBtn) closeBtn.focus();
+        }
+
+        function closeDispatch() {
+          modal.classList.add('hidden');
+          document.body.classList.remove('overflow-hidden');
+          if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+            lastFocusedEl.focus();
+          }
+        }
+
+        document.querySelectorAll('[data-open-dispatch]').forEach((trigger) => {
+          trigger.addEventListener('click', () => {
+            openDispatch(trigger.getAttribute('data-open-dispatch'));
+          });
+        });
+
+        if (closeBtn) closeBtn.addEventListener('click', closeDispatch);
+        if (doneBtn) doneBtn.addEventListener('click', closeDispatch);
+        if (backdrop) backdrop.addEventListener('click', closeDispatch);
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+            closeDispatch();
+          }
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        applySiteConfig();
+        initMobileMenu();
+        initDispatchModal();
+      });
+    })();
+  </script>
+</body>
+</html>
